@@ -1,0 +1,39 @@
+{
+  "name": "fumoji-h5",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.engine.json && tsc --noEmit",
+    "test": "vitest run",
+    "check:content": "node --import tsx tools/check.ts",
+    "build": "pnpm typecheck && pnpm check:content && vite build",
+    "check": "pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "pixi.js": "^8.10.0",
+    "three": "0.188.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^22",
+    "@vitejs/plugin-react": "^5",
+    "typescript": "~5.9.2",
+    "vite": "^7",
+    "vitest": "^4",
+    "tsx": "^4",
+    "ajv": "^8",
+    "ts-json-schema-generator": "2.4.0",
+    "prettier": "^3"
+  }
+}

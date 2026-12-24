@@ -1,0 +1,45 @@
+{
+  "saveVersion": 1,
+  "contentVersion": "demo.5",
+  "rulesVersion": "party.1",
+  "slot": 1,
+  "revision": 1,
+  "world": {
+    "sceneId": "demo.beacon",
+    "position": {
+      "x": 2,
+      "y": 1
+    },
+    "facing": "left",
+    "party": ["demo.scout"],
+    "money": 11,
+    "bag": {
+      "demo.saber": 1,
+      "demo.coat": 1,
+      "demo.charm": 1,
+      "demo.tea": 3,
+      "demo.blade": 1
+    },
+    "flags": ["demo.done", "demo.lit", "demo.pass"],
+    "variables": {},
+    "rng": {
+      "algorithm": "lcg32",
+      "state": 217083232
+    },
+    "actors": {
+      "demo.scout": {
+        "xp": 2,
+        "hp": 6,
+        "mp": 1,
+        "gear": {},
+        "extraSkills": []
+      }
+    }
+  },
+  "summary": {
+    "sceneName": "灯塔",
+    "leaderName": "阿澜",
+    "level": 2
+  },
+  "savedAt": "2026-12-24T08:39:37.539Z"
+}

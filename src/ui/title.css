@@ -1,0 +1,187 @@
+#root:has(.titleScreen) {
+  display: block;
+  padding: 0;
+}
+.titleScreen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100svh;
+  background: #061328;
+  color: #ffebba;
+}
+.cover,
+.cover:before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.cover {
+  background: url(../render/art/title.webp) 59% 50% / cover;
+}
+.cover:before {
+  content: "";
+  background:
+    linear-gradient(90deg, #03102b80, transparent 55%),
+    linear-gradient(transparent 80%, #040b21aa);
+}
+.cover i {
+  position: absolute;
+  top: -5%;
+  width: 10px;
+  height: 5px;
+  background: #ffbacf;
+  border-radius: 100% 0;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-16vw, 115svh) rotate(500deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover i {
+    display: none;
+  }
+}
+.titlePanel {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(30px, 9vh, 105px);
+  width: 49%;
+  padding: 42px 0;
+}
+.wordmark {
+  text-align: center;
+  filter: drop-shadow(0 4px 4px #03102a);
+}
+.wordmark h1 {
+  font:
+    bold clamp(52px, 7.7vw, 148px)/1.25 "STKaiti",
+    "Kaiti SC",
+    serif;
+  letter-spacing: 0.03em;
+  margin: 0;
+  color: #fff5d3;
+  background: linear-gradient(#fffef1 18%, #ffe8a6 70%, #eab25e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.wordmark p {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  font: 600 clamp(15px, 1.65vw, 28px) serif;
+  letter-spacing: 0.55em;
+  margin: 10px 0 0;
+  color: #ffe4a8;
+  text-indent: 0.55em;
+}
+.wordmark p:before,
+.wordmark p:after {
+  content: "";
+  width: 24%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffdc8f);
+}
+.wordmark p:after {
+  transform: rotate(180deg);
+}
+.titlePanel > nav {
+  display: grid;
+  gap: 13px;
+  width: clamp(228px, 20vw, 332px);
+}
+.titlePanel > nav > button {
+  padding: 10px;
+  min-height: 55px;
+  background: linear-gradient(#143450f5, #0b1c38f5);
+  border: 1px solid #d4ae6b;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 3px #0e1c35,
+    inset 0 0 0 4px #dfc08866,
+    0 5px 15px #020b23aa;
+  color: #ffedc5;
+  font: 600 18px serif;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+.titlePanel > nav > button:first-child {
+  background: linear-gradient(#ffeac0, #edae55);
+  color: #412619;
+  box-shadow:
+    inset 0 0 0 3px #ffde98,
+    inset 0 0 0 4px #a06a30,
+    0 5px 15px #020b23aa;
+}
+.titlePanel > nav > button:hover {
+  filter: brightness(1.15);
+}
+.titlePanel > nav > button small {
+  display: block;
+  margin-top: 3px;
+  color: #6a401e;
+  font: 12px system-ui;
+  letter-spacing: 0.04em;
+}
+.titlePanel > nav > output {
+  background: #07152ee6;
+  padding: 10px;
+  font-size: 14px;
+}
+@media (max-aspect-ratio: 1/1) {
+  .titlePanel {
+    width: 100%;
+    padding: 5svh 0 max(5svh, env(safe-area-inset-bottom));
+    justify-content: space-between;
+  }
+  .cover {
+    background-position: 69% 50%;
+  }
+  .cover:before {
+    background: linear-gradient(
+      #050d28bb,
+      transparent 42%,
+      transparent 58%,
+      #030b23f2
+    );
+  }
+  .wordmark h1 {
+    font-size: min(16vw, 10vh);
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .titlePanel {
+    gap: 15px;
+    padding: 14px 0;
+  }
+  .titlePanel > nav {
+    gap: 7px;
+  }
+  .titlePanel > nav > button {
+    min-height: 42px;
+    padding: 6px;
+  }
+  .wordmark h1 {
+    font-size: 48px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .titlePanel {
+    padding-inline-start: env(safe-area-inset-left);
+  }
+  .titlePanel > nav {
+    width: min(228px, 95%);
+  }
+}

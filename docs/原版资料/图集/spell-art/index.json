@@ -1,0 +1,1464 @@
+{
+  "1": {
+    "spells": {
+      "2-7": "六祖战经",
+      "3-1": "培元术",
+      "3-4": "命疗术",
+      "3-9": "百火练金术",
+      "4-1": "招魂咒"
+    },
+    "folder": "srs-2-001",
+    "frames": 20,
+    "size": [
+      32,
+      32
+    ],
+    "origin": [
+      58,
+      53
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 6,
+    "previewFrames": 14
+  },
+  "2": {
+    "spells": {
+      "1-1": "飞剑斩"
+    },
+    "folder": "srs-2-002",
+    "frames": 92,
+    "size": [
+      59,
+      59
+    ],
+    "origin": [
+      60,
+      18
+    ],
+    "anchor": [
+      40,
+      2
+    ],
+    "columns": 12,
+    "previewFrames": 61
+  },
+  "3": {
+    "spells": {},
+    "folder": "srs-2-003",
+    "frames": 18,
+    "size": [
+      29,
+      37
+    ],
+    "origin": [
+      64,
+      50
+    ],
+    "anchor": [
+      10,
+      6
+    ],
+    "columns": 6,
+    "previewFrames": 16
+  },
+  "4": {
+    "spells": {
+      "1-8": "降魔符法"
+    },
+    "folder": "srs-2-004",
+    "frames": 23,
+    "size": [
+      40,
+      40
+    ],
+    "origin": [
+      58,
+      46
+    ],
+    "anchor": [
+      14,
+      8
+    ],
+    "columns": 6,
+    "previewFrames": 12
+  },
+  "5": {
+    "spells": {
+      "2-1": "铁骨铜皮",
+      "2-2": "金刚咒",
+      "2-4": "疾风步",
+      "2-5": "御风行",
+      "3-3": "老子回天术",
+      "3-5": "化气归元"
+    },
+    "folder": "srs-2-005",
+    "frames": 18,
+    "size": [
+      40,
+      40
+    ],
+    "origin": [
+      57,
+      48
+    ],
+    "anchor": [
+      3,
+      2
+    ],
+    "columns": 6,
+    "previewFrames": 11
+  },
+  "6": {
+    "spells": {
+      "1-58": "幽冥鬼爪"
+    },
+    "folder": "srs-2-006",
+    "frames": 21,
+    "size": [
+      108,
+      79
+    ],
+    "origin": [
+      10,
+      20
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 5,
+    "previewFrames": 15
+  },
+  "7": {
+    "spells": {
+      "1-21": "天火击",
+      "1-52": "火咒"
+    },
+    "folder": "srs-2-007",
+    "frames": 15,
+    "size": [
+      27,
+      48
+    ],
+    "origin": [
+      58,
+      36
+    ],
+    "anchor": [
+      2,
+      34
+    ],
+    "columns": 7,
+    "previewFrames": 12
+  },
+  "8": {
+    "spells": {
+      "1-59": "魔掌天下"
+    },
+    "folder": "srs-2-008",
+    "frames": 26,
+    "size": [
+      140,
+      67
+    ],
+    "origin": [
+      0,
+      20
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 5,
+    "previewFrames": 22
+  },
+  "9": {
+    "spells": {
+      "1-70": "催眠咒",
+      "1-72": "御梦心经",
+      "1-74": "破兵卸劲",
+      "1-75": "血魔噬主"
+    },
+    "folder": "srs-2-009",
+    "frames": 33,
+    "size": [
+      40,
+      40
+    ],
+    "origin": [
+      58,
+      48
+    ],
+    "anchor": [
+      8,
+      8
+    ],
+    "columns": 8,
+    "previewFrames": 11
+  },
+  "10": {
+    "spells": {
+      "1-2": "剑气术"
+    },
+    "folder": "srs-2-010",
+    "frames": 20,
+    "size": [
+      65,
+      56
+    ],
+    "origin": [
+      69,
+      55
+    ],
+    "anchor": [
+      40,
+      32
+    ],
+    "columns": 6,
+    "previewFrames": 10
+  },
+  "11": {
+    "spells": {
+      "3-7": "佛光普照",
+      "3-8": "泽伟补命术"
+    },
+    "folder": "srs-2-011",
+    "frames": 49,
+    "size": [
+      100,
+      50
+    ],
+    "origin": [
+      27,
+      40
+    ],
+    "anchor": [
+      3,
+      12
+    ],
+    "columns": 7,
+    "previewFrames": 41
+  },
+  "12": {
+    "spells": {
+      "1-3": "万剑归一"
+    },
+    "folder": "srs-2-012",
+    "frames": 88,
+    "size": [
+      60,
+      60
+    ],
+    "origin": [
+      49,
+      20
+    ],
+    "anchor": [
+      26,
+      0
+    ],
+    "columns": 12,
+    "previewFrames": 80
+  },
+  "13": {
+    "spells": {
+      "1-4": "无双剑咒"
+    },
+    "folder": "srs-2-013",
+    "frames": 35,
+    "size": [
+      99,
+      99
+    ],
+    "origin": [
+      55,
+      40
+    ],
+    "anchor": [
+      80,
+      80
+    ],
+    "columns": 8,
+    "previewFrames": 31
+  },
+  "14": {
+    "spells": {
+      "1-9": "太极符法"
+    },
+    "folder": "srs-2-014",
+    "frames": 95,
+    "size": [
+      40,
+      40
+    ],
+    "origin": [
+      58,
+      48
+    ],
+    "anchor": [
+      15,
+      15
+    ],
+    "columns": 12,
+    "previewFrames": 29
+  },
+  "15": {
+    "spells": {
+      "1-81": "御魔剑诀"
+    },
+    "folder": "srs-2-015",
+    "frames": 61,
+    "size": [
+      57,
+      51
+    ],
+    "origin": [
+      47,
+      34
+    ],
+    "anchor": [
+      25,
+      30
+    ],
+    "columns": 10,
+    "previewFrames": 37
+  },
+  "16": {
+    "spells": {
+      "1-10": "御魔诀",
+      "1-65": "苦口婆心",
+      "1-68": "笑里藏刀"
+    },
+    "folder": "srs-2-016",
+    "frames": 41,
+    "size": [
+      19,
+      19
+    ],
+    "origin": [
+      68,
+      60
+    ],
+    "anchor": [
+      4,
+      5
+    ],
+    "columns": 8,
+    "previewFrames": 23
+  },
+  "17": {
+    "spells": {
+      "1-12": "双剑斩"
+    },
+    "folder": "srs-2-017",
+    "frames": 18,
+    "size": [
+      69,
+      67
+    ],
+    "origin": [
+      50,
+      42
+    ],
+    "anchor": [
+      40,
+      48
+    ],
+    "columns": 6,
+    "previewFrames": 12
+  },
+  "18": {
+    "spells": {
+      "1-13": "傲剑诀"
+    },
+    "folder": "srs-2-018",
+    "frames": 25,
+    "size": [
+      59,
+      59
+    ],
+    "origin": [
+      65,
+      50
+    ],
+    "anchor": [
+      40,
+      40
+    ],
+    "columns": 7,
+    "previewFrames": 10
+  },
+  "19": {
+    "spells": {
+      "1-19": "火旋灯"
+    },
+    "folder": "srs-2-019",
+    "frames": 37,
+    "size": [
+      56,
+      38
+    ],
+    "origin": [
+      42,
+      48
+    ],
+    "anchor": [
+      40,
+      8
+    ],
+    "columns": 7,
+    "previewFrames": 29
+  },
+  "20": {
+    "spells": {
+      "5-1": "妙手空空"
+    },
+    "folder": "srs-2-020",
+    "frames": 24,
+    "size": [
+      24,
+      32
+    ],
+    "origin": [
+      66,
+      50
+    ],
+    "anchor": [
+      2,
+      4
+    ],
+    "columns": 7,
+    "previewFrames": 8
+  },
+  "21": {
+    "spells": {
+      "1-14": "剪刀剑气"
+    },
+    "folder": "srs-2-021",
+    "frames": 20,
+    "size": [
+      82,
+      72
+    ],
+    "origin": [
+      40,
+      35
+    ],
+    "anchor": [
+      50,
+      40
+    ],
+    "columns": 6,
+    "previewFrames": 11
+  },
+  "22": {
+    "spells": {
+      "1-16": "独孤刀"
+    },
+    "folder": "srs-2-022",
+    "frames": 13,
+    "size": [
+      48,
+      33
+    ],
+    "origin": [
+      60,
+      54
+    ],
+    "anchor": [
+      0,
+      10
+    ],
+    "columns": 4,
+    "previewFrames": 11
+  },
+  "23": {
+    "spells": {
+      "1-17": "狂刀斩"
+    },
+    "folder": "srs-2-023",
+    "frames": 13,
+    "size": [
+      21,
+      56
+    ],
+    "origin": [
+      70,
+      30
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 8,
+    "previewFrames": 11
+  },
+  "24": {
+    "spells": {
+      "1-18": "霸王横刀",
+      "1-34": "横刀斩",
+      "1-46": "天崩地裂"
+    },
+    "folder": "srs-2-024",
+    "frames": 38,
+    "size": [
+      74,
+      59
+    ],
+    "origin": [
+      42,
+      42
+    ],
+    "anchor": [
+      0,
+      40
+    ],
+    "columns": 7,
+    "previewFrames": 18
+  },
+  "25": {
+    "spells": {
+      "1-20": "烈火旋灯"
+    },
+    "folder": "srs-2-025",
+    "frames": 51,
+    "size": [
+      100,
+      64
+    ],
+    "origin": [
+      30,
+      30
+    ],
+    "anchor": [
+      44,
+      0
+    ],
+    "columns": 7,
+    "previewFrames": 41
+  },
+  "26": {
+    "spells": {
+      "1-22": "天火烈焰"
+    },
+    "folder": "srs-2-026",
+    "frames": 29,
+    "size": [
+      107,
+      54
+    ],
+    "origin": [
+      24,
+      36
+    ],
+    "anchor": [
+      42,
+      34
+    ],
+    "columns": 5,
+    "previewFrames": 27
+  },
+  "27": {
+    "spells": {
+      "1-23": "魔域炼火"
+    },
+    "folder": "srs-2-027",
+    "frames": 64,
+    "size": [
+      80,
+      37
+    ],
+    "origin": [
+      39,
+      56
+    ],
+    "anchor": [
+      0,
+      5
+    ],
+    "columns": 7,
+    "previewFrames": 16
+  },
+  "28": {
+    "spells": {
+      "1-24": "火雷破空"
+    },
+    "folder": "srs-2-028",
+    "frames": 12,
+    "size": [
+      113,
+      23
+    ],
+    "origin": [
+      20,
+      24
+    ],
+    "anchor": [
+      60,
+      6
+    ],
+    "columns": 2,
+    "previewFrames": 7
+  },
+  "29": {
+    "spells": {
+      "1-25": "炎龙覆天"
+    },
+    "folder": "srs-2-029",
+    "frames": 43,
+    "size": [
+      107,
+      88
+    ],
+    "origin": [
+      4,
+      2
+    ],
+    "anchor": [
+      6,
+      3
+    ],
+    "columns": 8,
+    "previewFrames": 30
+  },
+  "30": {
+    "spells": {
+      "1-29": "地裂术"
+    },
+    "folder": "srs-2-030",
+    "frames": 36,
+    "size": [
+      66,
+      59
+    ],
+    "origin": [
+      25,
+      26
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 7,
+    "previewFrames": 15
+  },
+  "31": {
+    "spells": {
+      "1-30": "龟裂天下",
+      "1-35": "气剑指",
+      "1-53": "天女散花"
+    },
+    "folder": "srs-2-031",
+    "frames": 51,
+    "size": [
+      106,
+      59
+    ],
+    "origin": [
+      10,
+      26
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 7,
+    "previewFrames": 34
+  },
+  "32": {
+    "spells": {
+      "1-31": "风咒"
+    },
+    "folder": "srs-2-032",
+    "frames": 40,
+    "size": [
+      30,
+      41
+    ],
+    "origin": [
+      66,
+      46
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 10,
+    "previewFrames": 8
+  },
+  "33": {
+    "spells": {
+      "1-32": "狂风术",
+      "1-33": "飞沙走石",
+      "1-60": "风云变色"
+    },
+    "folder": "srs-2-033",
+    "frames": 36,
+    "size": [
+      64,
+      35
+    ],
+    "origin": [
+      45,
+      50
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 6,
+    "previewFrames": 12
+  },
+  "34": {
+    "spells": {
+      "1-36": "魔音"
+    },
+    "folder": "srs-2-034",
+    "frames": 32,
+    "size": [
+      46,
+      47
+    ],
+    "origin": [
+      56,
+      30
+    ],
+    "anchor": [
+      24,
+      10
+    ],
+    "columns": 8,
+    "previewFrames": 20
+  },
+  "35": {
+    "spells": {
+      "1-37": "瘴气",
+      "1-47": "蚀骨毒咒",
+      "1-63": "乌手术"
+    },
+    "folder": "srs-2-035",
+    "frames": 42,
+    "size": [
+      32,
+      26
+    ],
+    "origin": [
+      63,
+      40
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 8,
+    "previewFrames": 35
+  },
+  "36": {
+    "spells": {
+      "1-38": "毒吞天下",
+      "1-64": "万毒手"
+    },
+    "folder": "srs-2-036",
+    "frames": 49,
+    "size": [
+      68,
+      30
+    ],
+    "origin": [
+      40,
+      36
+    ],
+    "anchor": [
+      20,
+      0
+    ],
+    "columns": 6,
+    "previewFrames": 49
+  },
+  "37": {
+    "spells": {
+      "1-39": "噬灵蛇咒"
+    },
+    "folder": "srs-2-037",
+    "frames": 35,
+    "size": [
+      36,
+      20
+    ],
+    "origin": [
+      46,
+      56
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 6,
+    "previewFrames": 2
+  },
+  "38": {
+    "spells": {
+      "1-41": "火龙掌"
+    },
+    "folder": "srs-2-038",
+    "frames": 18,
+    "size": [
+      84,
+      48
+    ],
+    "origin": [
+      10,
+      40
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 4,
+    "previewFrames": 9
+  },
+  "39": {
+    "spells": {
+      "1-42": "大火龙掌"
+    },
+    "folder": "srs-2-039",
+    "frames": 25,
+    "size": [
+      134,
+      48
+    ],
+    "origin": [
+      0,
+      40
+    ],
+    "anchor": [
+      50,
+      0
+    ],
+    "columns": 4,
+    "previewFrames": 17
+  },
+  "40": {
+    "spells": {
+      "1-43": "五煞齐出",
+      "1-48": "罗煞咒",
+      "1-67": "五鬼乱神"
+    },
+    "folder": "srs-2-040",
+    "frames": 40,
+    "size": [
+      40,
+      38
+    ],
+    "origin": [
+      30,
+      25
+    ],
+    "anchor": [
+      2,
+      16
+    ],
+    "columns": 8,
+    "previewFrames": 25
+  },
+  "41": {
+    "spells": {
+      "1-44": "御蜂咒"
+    },
+    "folder": "srs-2-041",
+    "frames": 34,
+    "size": [
+      50,
+      52
+    ],
+    "origin": [
+      45,
+      22
+    ],
+    "anchor": [
+      10,
+      5
+    ],
+    "columns": 8,
+    "previewFrames": 21
+  },
+  "42": {
+    "spells": {
+      "1-45": "御虫咒"
+    },
+    "folder": "srs-2-042",
+    "frames": 35,
+    "size": [
+      24,
+      13
+    ],
+    "origin": [
+      46,
+      56
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 6,
+    "previewFrames": 2
+  },
+  "43": {
+    "spells": {
+      "1-51": "冰咒",
+      "2-3": "固若金汤",
+      "3-10": "凝神诀",
+      "3-11": "净元咒",
+      "3-12": "清心诀",
+      "3-13": "华佗化封诀",
+      "3-14": "马师皇针灸",
+      "3-15": "五禽戏咒"
+    },
+    "folder": "srs-2-043",
+    "frames": 37,
+    "size": [
+      29,
+      35
+    ],
+    "origin": [
+      56,
+      34
+    ],
+    "anchor": [
+      0,
+      26
+    ],
+    "columns": 9,
+    "previewFrames": 23
+  },
+  "44": {
+    "spells": {
+      "1-54": "飞岩术"
+    },
+    "folder": "srs-2-044",
+    "frames": 19,
+    "size": [
+      32,
+      78
+    ],
+    "origin": [
+      60,
+      20
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 9,
+    "previewFrames": 11
+  },
+  "45": {
+    "spells": {
+      "1-55": "血魔神功",
+      "1-61": "神鬼乱舞"
+    },
+    "folder": "srs-2-045",
+    "frames": 32,
+    "size": [
+      114,
+      56
+    ],
+    "origin": [
+      0,
+      24
+    ],
+    "anchor": [
+      0,
+      6
+    ],
+    "columns": 5,
+    "previewFrames": 20
+  },
+  "46": {
+    "spells": {
+      "1-56": "地爪术",
+      "1-62": "鬼哭神号"
+    },
+    "folder": "srs-2-046",
+    "frames": 39,
+    "size": [
+      98,
+      46
+    ],
+    "origin": [
+      28,
+      40
+    ],
+    "anchor": [
+      0,
+      30
+    ],
+    "columns": 6,
+    "previewFrames": 35
+  },
+  "47": {
+    "spells": {
+      "1-57": "霸王钟"
+    },
+    "folder": "srs-2-047",
+    "frames": 45,
+    "size": [
+      130,
+      91
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 7,
+    "previewFrames": 26
+  },
+  "48": {
+    "spells": {
+      "1-66": "玄籁之音"
+    },
+    "folder": "srs-2-048",
+    "frames": 32,
+    "size": [
+      116,
+      43
+    ],
+    "origin": [
+      20,
+      32
+    ],
+    "anchor": [
+      60,
+      34
+    ],
+    "columns": 5,
+    "previewFrames": 20
+  },
+  "49": {
+    "spells": {
+      "1-71": "九天困乏咒"
+    },
+    "folder": "srs-2-049",
+    "frames": 49,
+    "size": [
+      120,
+      46
+    ],
+    "origin": [
+      18,
+      42
+    ],
+    "anchor": [
+      48,
+      14
+    ],
+    "columns": 6,
+    "previewFrames": 37
+  },
+  "50": {
+    "spells": {
+      "1-69": "八门金锁"
+    },
+    "folder": "srs-2-050",
+    "frames": 85,
+    "size": [
+      74,
+      52
+    ],
+    "origin": [
+      40,
+      6
+    ],
+    "anchor": [
+      0,
+      20
+    ],
+    "columns": 10,
+    "previewFrames": 75
+  },
+  "51": {
+    "spells": {
+      "1-80": "地气锁",
+      "4-3": "赦魂术"
+    },
+    "folder": "srs-2-051",
+    "frames": 60,
+    "size": [
+      120,
+      26
+    ],
+    "origin": [
+      19,
+      64
+    ],
+    "anchor": [
+      40,
+      0
+    ],
+    "columns": 5,
+    "previewFrames": 60
+  },
+  "52": {
+    "spells": {
+      "1-79": "定影神咒"
+    },
+    "folder": "srs-2-052",
+    "frames": 15,
+    "size": [
+      36,
+      68
+    ],
+    "origin": [
+      59,
+      20
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 7,
+    "previewFrames": 11
+  },
+  "53": {
+    "spells": {
+      "1-73": "卸劲诀",
+      "1-76": "血魔破甲",
+      "1-77": "丹凤解甲",
+      "2-6": "灵虚战诀",
+      "3-2": "三清归心咒",
+      "3-6": "朝圣诀",
+      "4-2": "唤灵术"
+    },
+    "folder": "srs-2-053",
+    "frames": 84,
+    "size": [
+      54,
+      48
+    ],
+    "origin": [
+      53,
+      38
+    ],
+    "anchor": [
+      21,
+      2
+    ],
+    "columns": 11,
+    "previewFrames": 84
+  },
+  "54": {
+    "spells": {
+      "1-40": "霸王狮子吼"
+    },
+    "folder": "srs-2-054",
+    "frames": 91,
+    "size": [
+      120,
+      40
+    ],
+    "origin": [
+      18,
+      48
+    ],
+    "anchor": [
+      48,
+      8
+    ],
+    "columns": 7,
+    "previewFrames": 31
+  },
+  "55": {
+    "spells": {
+      "1-49": "玄月斩"
+    },
+    "folder": "srs-2-055",
+    "frames": 20,
+    "size": [
+      58,
+      56
+    ],
+    "origin": [
+      20,
+      12
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 6,
+    "previewFrames": 9
+  },
+  "56": {
+    "spells": {
+      "1-50": "大玄月斩"
+    },
+    "folder": "srs-2-056",
+    "frames": 20,
+    "size": [
+      80,
+      72
+    ],
+    "origin": [
+      0,
+      5
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 6,
+    "previewFrames": 9
+  },
+  "57": {
+    "spells": {
+      "1-78": "抽丝剥茧"
+    },
+    "folder": "srs-2-057",
+    "frames": 84,
+    "size": [
+      54,
+      48
+    ],
+    "origin": [
+      53,
+      38
+    ],
+    "anchor": [
+      21,
+      2
+    ],
+    "columns": 11,
+    "previewFrames": 84
+  },
+  "201": {
+    "spells": {
+      "1-5": "人剑合一"
+    },
+    "folder": "srs-2-201",
+    "frames": 290,
+    "size": [
+      159,
+      99
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "anchor": [
+      86,
+      70
+    ],
+    "columns": 17,
+    "previewFrames": 234
+  },
+  "202": {
+    "spells": {
+      "1-6": "破天一剑"
+    },
+    "folder": "srs-2-202",
+    "frames": 144,
+    "size": [
+      160,
+      165
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "anchor": [
+      72,
+      80
+    ],
+    "columns": 15,
+    "previewFrames": 78
+  },
+  "203": {
+    "spells": {
+      "1-7": "神剑御魔"
+    },
+    "folder": "srs-2-203",
+    "frames": 82,
+    "size": [
+      152,
+      107
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "anchor": [
+      20,
+      30
+    ],
+    "columns": 10,
+    "previewFrames": 70
+  },
+  "204": {
+    "spells": {
+      "1-15": "凤舞九天"
+    },
+    "folder": "srs-2-204",
+    "frames": 128,
+    "size": [
+      158,
+      109
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "anchor": [
+      0,
+      80
+    ],
+    "columns": 12,
+    "previewFrames": 68
+  },
+  "205": {
+    "spells": {
+      "1-11": "百虫欺天"
+    },
+    "folder": "srs-2-205",
+    "frames": 290,
+    "size": [
+      155,
+      100
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "anchor": [
+      86,
+      70
+    ],
+    "columns": 17,
+    "previewFrames": 234
+  },
+  "240": {
+    "spells": {},
+    "folder": "srs-2-240",
+    "frames": 11,
+    "size": [
+      60,
+      46
+    ],
+    "origin": [
+      61,
+      49
+    ],
+    "anchor": [
+      27,
+      25
+    ],
+    "columns": 4,
+    "previewFrames": 9
+  },
+  "241": {
+    "spells": {},
+    "folder": "srs-2-241",
+    "frames": 21,
+    "size": [
+      124,
+      56
+    ],
+    "origin": [
+      29,
+      49
+    ],
+    "anchor": [
+      59,
+      25
+    ],
+    "columns": 4,
+    "previewFrames": 21
+  },
+  "242": {
+    "spells": {
+      "1-26": "雷咒"
+    },
+    "folder": "srs-2-242",
+    "frames": 10,
+    "size": [
+      16,
+      42
+    ],
+    "origin": [
+      70,
+      30
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "columns": 7,
+    "previewFrames": 5
+  },
+  "243": {
+    "spells": {
+      "1-27": "五雷破空",
+      "1-28": "五雷轰顶"
+    },
+    "folder": "srs-2-243",
+    "frames": 16,
+    "size": [
+      96,
+      42
+    ],
+    "origin": [
+      30,
+      28
+    ],
+    "anchor": [
+      40,
+      2
+    ],
+    "columns": 4,
+    "previewFrames": 13
+  },
+  "244": {
+    "spells": {},
+    "folder": "srs-2-244",
+    "frames": 20,
+    "size": [
+      64,
+      50
+    ],
+    "origin": [
+      56,
+      46
+    ],
+    "anchor": [
+      40,
+      32
+    ],
+    "columns": 5,
+    "previewFrames": 9
+  },
+  "245": {
+    "spells": {},
+    "folder": "srs-2-245",
+    "frames": 20,
+    "size": [
+      84,
+      76
+    ],
+    "origin": [
+      56,
+      46
+    ],
+    "anchor": [
+      40,
+      32
+    ],
+    "columns": 6,
+    "previewFrames": 9
+  }
+}

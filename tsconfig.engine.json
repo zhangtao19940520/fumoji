@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": [],
+    "composite": true,
+    "tsBuildInfoFile": "node_modules/.cache/engine.tsbuildinfo"
+  },
+  "include": ["src/engine/**/*.ts", "src/content/**/*.ts"]
+}

@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "demo.5",
+  "rulesVersion": "party.1",
+  "entry": {
+    "sceneId": "demo.harbor",
+    "party": ["demo.scout"],
+    "money": 6,
+    "bag": {
+      "demo.saber": 1,
+      "demo.coat": 1,
+      "demo.charm": 1,
+      "demo.tea": 3
+    }
+  },
+  "assets": {},
+  "flags": ["demo.pass", "demo.done", "demo.lit", "demo.returned"],
+  "variables": {},
+  "maps": [
+    {
+      "mapId": "demo.coast",
+      "width": 9,
+      "height": 5,
+      "blocked": [
+        "111111111",
+        "100000001",
+        "100000001",
+        "100000001",
+        "111111111"
+      ]
+    },
+    {
+      "mapId": "demo.tower",
+      "width": 5,
+      "height": 3,
+      "blocked": ["11111", "10001", "11111"]
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "demo.harbor",
+      "name": "潮港",
+      "mapId": "demo.coast",
+      "allowSave": true,
+      "spawn": {
+        "x": 2,
+        "y": 3
+      },
+      "spawns": {
+        "pier": {
+          "x": 6,
+          "y": 3
+        }
+      },
+      "objects": [
+        {
+          "id": "keeper",
+          "x": 3,
+          "y": 3,
+          "solid": true,
+          "interact": "demo.askKeeper"
+        },
+        {
+          "id": "merchant",
+          "x": 1,
+          "y": 3,
+          "solid": true,
+          "interact": "demo.market"
+        }
+      ],
+      "exits": [
+        {
+          "id": "east",
+          "x": 7,
+          "y": 3,
+          "requiresFlag": "demo.pass",
+          "to": "demo.beacon",
+          "spawn": "gate"
+        }
+      ],
+      "triggers": []
+    },
+    {
+      "sceneId": "demo.beacon",
+      "name": "灯塔",
+      "mapId": "demo.tower",
+      "allowSave": true,
+      "spawn": {
+        "x": 2,
+        "y": 1
+      },
+      "spawns": {
+        "gate": {
+          "x": 2,
+          "y": 1
+        }
+      },
+      "objects": [],
+      "exits": [
+        {
+          "id": "west",
+          "x": 1,
+          "y": 1,
+          "to": "demo.harbor",
+          "spawn": "pier"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "lamp",
+          "x": 3,
+          "y": 1,
+          "eventId": "demo.training",
+          "unlessFlag": "demo.lit"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "eventId": "demo.askKeeper",
+      "start": "status",
+      "nodes": {
+        "ask": {
+          "op": "choose",
+          "text": "愿意去灯塔点亮航灯吗？",
+          "options": [
+            {
+              "id": "accept",
+              "label": "我去点灯",
+              "next": "grant"
+            },
+            {
+              "id": "decline",
+              "label": "稍后再来",
+              "next": "later"
+            }
+          ]
+        },
+        "grant": {
+          "op": "flag",
+          "key": "demo.pass",
+          "value": true,
+          "next": "guide"
+        },
+        "end": {
+          "op": "end"
+        },
+        "status": {
+          "op": "branch",
+          "test": {
+            "flag": "demo.returned",
+            "equals": true
+          },
+          "yes": "thanks",
+          "no": "checkLamp"
+        },
+        "checkLamp": {
+          "op": "branch",
+          "test": {
+            "flag": "demo.lit",
+            "equals": true
+          },
+          "yes": "reward",
+          "no": "accepted"
+        },
+        "accepted": {
+          "op": "branch",
+          "test": {
+            "flag": "demo.pass",
+            "equals": true
+          },
+          "yes": "guide",
+          "no": "hello"
+        },
+        "hello": {
+          "op": "say",
+          "speaker": "守塔人",
+          "text": "雾要起了，最后一艘渔船还没回来。灯塔的火也灭了。",
+          "next": "ask"
+        },
+        "guide": {
+          "op": "say",
+          "speaker": "守塔人",
+          "text": "栈桥打开了。绕过我，从右边去灯塔。打赢守灯木偶才能点灯，记得回来报个平安。",
+          "next": "end"
+        },
+        "later": {
+          "op": "say",
+          "speaker": "守塔人",
+          "text": "我在码头等你。",
+          "next": "end"
+        },
+        "reward": {
+          "op": "item",
+          "itemId": "demo.shell",
+          "delta": 1,
+          "next": "finish",
+          "failed": "full"
+        },
+        "finish": {
+          "op": "flag",
+          "key": "demo.returned",
+          "value": true,
+          "next": "gift"
+        },
+        "gift": {
+          "op": "say",
+          "speaker": "守塔人",
+          "text": "船靠岸了！这枚潮音贝送给你。贴在耳边，就能听见潮水。",
+          "next": "end"
+        },
+        "full": {
+          "op": "say",
+          "speaker": "守塔人",
+          "text": "等你腾出背包再来吧。",
+          "next": "end"
+        },
+        "thanks": {
+          "op": "say",
+          "speaker": "守塔人",
+          "text": "听，船上的人在唱歌呢。",
+          "next": "end"
+        }
+      }
+    },
+    {
+      "eventId": "demo.training",
+      "start": "fight",
+      "nodes": {
+        "fight": {
+          "op": "battle",
+          "battleId": "demo.drill",
+          "win": "done",
+          "lose": "lost",
+          "flee": "retreat",
+          "restBefore": true
+        },
+        "done": {
+          "op": "flag",
+          "key": "demo.done",
+          "value": true,
+          "next": "spark"
+        },
+        "end": {
+          "op": "end"
+        },
+        "spark": {
+          "op": "say",
+          "speaker": "阿澜",
+          "text": "灯芯还干着。借一点火……亮了！",
+          "next": "lit"
+        },
+        "lit": {
+          "op": "flag",
+          "key": "demo.lit",
+          "value": true,
+          "next": "glow"
+        },
+        "glow": {
+          "op": "say",
+          "speaker": "灯塔",
+          "text": "雾里传来两声短笛。回潮港告诉守塔人吧。",
+          "next": "end"
+        },
+        "lost": {
+          "op": "say",
+          "speaker": "阿澜",
+          "text": "木偶的拳头真重。回入口歇一下，下次试试破浪斩。",
+          "next": "back"
+        },
+        "retreat": {
+          "op": "say",
+          "speaker": "阿澜",
+          "text": "先退到入口，准备好再战。",
+          "next": "back"
+        },
+        "back": {
+          "op": "transfer",
+          "sceneId": "demo.beacon",
+          "spawn": "gate",
+          "next": "end"
+        }
+      }
+    },
+    {
+      "eventId": "demo.market",
+      "start": "store",
+      "nodes": {
+        "store": {
+          "op": "shop",
+          "shopId": "demo.pier",
+          "next": "end"
+        },
+        "end": {
+          "op": "end"
+        }
+      }
+    }
+  ],
+  "actors": [
+    {
+      "actorId": "demo.scout",
+      "name": "阿澜",
+      "levels": [
+        {
+          "level": 1,
+          "minXp": 0,
+          "maxHp": 12,
+          "maxMp": 3,
+          "attack": 4,
+          "defense": 2,
+          "speed": 5,
+          "learn": ["demo.wave"]
+        },
+        {
+          "level": 2,
+          "minXp": 2,
+          "maxHp": 16,
+          "maxMp": 5,
+          "attack": 6,
+          "defense": 3,
+          "speed": 6,
+          "learn": ["demo.mend"]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "skillId": "demo.wave",
+      "name": "破浪斩",
+      "target": "enemy",
+      "mpCost": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "power": 5
+        }
+      ]
+    },
+    {
+      "skillId": "demo.mend",
+      "name": "回春术",
+      "mpCost": 2,
+      "target": "ally",
+      "effects": [
+        {
+          "kind": "heal",
+          "amount": 7
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "itemId": "demo.shell",
+      "kind": "quest",
+      "name": "潮音贝",
+      "stackLimit": 1
+    },
+    {
+      "itemId": "demo.saber",
+      "kind": "gear",
+      "slot": "weapon",
+      "name": "短刀",
+      "bonus": {
+        "attack": 1
+      },
+      "stackLimit": 1,
+      "allowedActors": ["demo.scout"]
+    },
+    {
+      "itemId": "demo.coat",
+      "kind": "gear",
+      "slot": "armor",
+      "name": "蓑衣",
+      "bonus": {
+        "defense": 1
+      },
+      "stackLimit": 1,
+      "allowedActors": ["demo.scout"]
+    },
+    {
+      "itemId": "demo.charm",
+      "kind": "gear",
+      "slot": "accessory",
+      "name": "平安扣",
+      "bonus": {
+        "maxHp": 3,
+        "maxMp": 1
+      },
+      "stackLimit": 1,
+      "allowedActors": ["demo.scout"]
+    },
+    {
+      "itemId": "demo.blade",
+      "kind": "gear",
+      "slot": "weapon",
+      "name": "潮汐刃",
+      "bonus": {
+        "attack": 3,
+        "speed": 1
+      },
+      "stackLimit": 1,
+      "allowedActors": ["demo.scout"]
+    },
+    {
+      "itemId": "demo.tea",
+      "name": "姜茶",
+      "kind": "consumable",
+      "useIn": "both",
+      "stackLimit": 9,
+      "effects": [
+        {
+          "kind": "heal",
+          "amount": 6
+        }
+      ]
+    }
+  ],
+  "shops": [
+    {
+      "shopId": "demo.pier",
+      "offers": [
+        {
+          "itemId": "demo.tea",
+          "buy": 2,
+          "sell": 1
+        },
+        {
+          "itemId": "demo.saber",
+          "buy": 5,
+          "sell": 3
+        },
+        {
+          "itemId": "demo.coat",
+          "buy": 5,
+          "sell": 3
+        },
+        {
+          "itemId": "demo.charm",
+          "buy": 7,
+          "sell": 4
+        },
+        {
+          "itemId": "demo.blade",
+          "sell": 8
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "enemyId": "demo.dummy",
+      "name": "守灯木偶",
+      "stats": {
+        "maxHp": 13,
+        "maxMp": 0,
+        "attack": 5,
+        "defense": 1,
+        "speed": 1
+      },
+      "skills": [],
+      "actions": [
+        {
+          "action": "basic",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "battles": [
+    {
+      "battleId": "demo.drill",
+      "enemies": ["demo.dummy"],
+      "canFlee": true,
+      "reward": {
+        "xpEach": 2,
+        "money": 5,
+        "drops": [
+          {
+            "itemId": "demo.blade",
+            "count": 1,
+            "chance": 1
+          }
+        ]
+      }
+    }
+  ]
+}

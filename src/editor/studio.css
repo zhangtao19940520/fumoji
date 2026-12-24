@@ -1,0 +1,300 @@
+.studio {
+  width: min(1320px, 96vw);
+  font: 14px/1.5 system-ui;
+  color: #d6e7e7;
+  align-self: start;
+  margin-top: 3vh;
+}
+.studio .bar,
+.tools,
+.trial {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.studio strong {
+  font-size: 22px;
+  margin-right: auto;
+  color: #ffdda0;
+}
+.studio strong span {
+  font-weight: 400;
+  font-size: 16px;
+  color: #adc5cb;
+}
+.studio button,
+.studio input,
+.studio select {
+  border-radius: 6px;
+  min-height: 35px;
+  padding: 6px 10px;
+  font: inherit;
+}
+.studio input:not([type="checkbox"]):not([hidden]),
+.studio select {
+  display: block;
+  color: #dff1f1;
+  background: #0c202e;
+  border: 1px solid #325362;
+  width: 100%;
+  margin: 5px 0;
+}
+.studio input[type="checkbox"] {
+  min-height: 0;
+  accent-color: #57deba;
+}
+.studio label,
+.studio summary {
+  display: block;
+  margin: 12px 0;
+  color: #a8c4ca;
+  overflow-wrap: anywhere;
+}
+.studio summary {
+  cursor: pointer;
+  display: list-item;
+}
+.studio .primary,
+.studio button[aria-pressed="true"] {
+  background: #75dfc2;
+  color: #092731;
+  border-color: #75dfc2;
+}
+.studio button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.studio .layout {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr) 240px;
+  gap: 16px;
+  align-items: start;
+}
+.studio .pane,
+.studio .work {
+  padding: 18px;
+  background: #112836;
+  border: 1px solid #294754;
+  border-radius: 12px;
+}
+.studio h2 {
+  font-size: 14px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #345360;
+  padding-bottom: 10px;
+  margin: 22px 0 12px;
+}
+.studio h2:first-child {
+  margin-top: 0;
+}
+.scene {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.scene small {
+  display: block;
+  margin-top: 3px;
+  color: inherit;
+  opacity: 0.8;
+}
+.tools {
+  margin: 18px 0;
+}
+.studio .board {
+  padding: 4%;
+  background: #081a26;
+  border-radius: 8px;
+}
+.tiles {
+  display: grid;
+  gap: 3px;
+  margin: auto;
+}
+.studio .tiles button {
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: #b2d3bf;
+  color: #102a31;
+  font-weight: 700;
+  font-size: clamp(10px, 1.4vw, 18px);
+  border: 0;
+  overflow: hidden;
+}
+.studio .tiles .wall {
+  background: repeating-linear-gradient(135deg, #1c3a4b 0 5px, #214255 5px 7px);
+  color: white;
+}
+.studio .tiles button:hover {
+  filter: brightness(1.23);
+}
+.studio .tiles .selected {
+  outline: 3px solid #ffbd62;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px #58432d;
+}
+.studio p,
+.legend {
+  font-size: 13px;
+  color: #99bac4;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.studio .good,
+.studio .bad {
+  padding: 11px;
+  background: #09222d;
+  color: #76dfba;
+  border-radius: 6px;
+}
+.studio .bad {
+  color: #ffac89;
+}
+.studio dialog {
+  width: min(370px, 92vw);
+}
+.trial {
+  font-size: 13px;
+  color: #acc;
+}
+@media (max-width: 1000px) {
+  .studio .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .work {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}
+@media (max-width: 580px) {
+  .studio .layout {
+    grid-template-columns: 1fr;
+  }
+  .studio .work {
+    padding: 10px;
+  }
+  .studio {
+    width: 90vw;
+  }
+  .studio strong {
+    font-size: 17px;
+  }
+}
+.events .pane,
+.events .work {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studio .insert select {
+  width: auto;
+  max-width: 45%;
+  flex: 1;
+}
+.studio .optionRow {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+}
+.optionRow label {
+  flex: 1;
+  min-width: 0;
+  margin: 4px 0;
+}
+.optionRow button {
+  min-width: 32px;
+  margin-bottom: 5px;
+}
+.events textarea {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  font: inherit;
+  background: #091e2b;
+  color: #eef6ec;
+  border: 1px solid #325362;
+  border-radius: 6px;
+  padding: 8px;
+  resize: vertical;
+}
+.graphBar {
+  margin: 10px 0;
+  color: #9ec4ca;
+  font-size: 13px;
+}
+.graph {
+  height: clamp(320px, 55vh, 680px);
+  overflow: auto;
+  background:
+    radial-gradient(#244151 1px, transparent 1px) 0 0/16px 16px,
+    #081a26;
+  border: 1px solid #2c4757;
+  border-radius: 8px;
+}
+.graph svg,
+.card {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.card {
+  width: 182px;
+  border-radius: 8px;
+  outline: 1px solid #486575;
+  background: #173445;
+  overflow: hidden;
+}
+.card.active {
+  outline: 2px solid #71dcb9;
+  box-shadow: 0 0 16px #70efd427;
+}
+.studio .card button {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  text-align: left;
+  border-radius: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.studio .card .head {
+  height: 58px;
+  background: #203e50;
+  color: #b1cbd2;
+}
+.studio .card .head:hover {
+  background: #30576b;
+}
+.card b {
+  color: #ffcf89;
+}
+.card small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #e4ebea;
+  margin-top: 4px;
+}
+.studio .card .port {
+  height: 30px;
+  border-top: 1px solid #345365;
+  font-size: 12px;
+}
+.events .pane > button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
+}
+@media (max-width: 580px) {
+  .studio .insert select {
+    max-width: 100%;
+    flex: auto;
+  }
+}
