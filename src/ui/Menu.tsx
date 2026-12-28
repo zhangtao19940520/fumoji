@@ -1,3 +1,5 @@
+import { SoundSettings } from "./SoundSettings";
+import { restartWarning, useConfirmation } from "./Confirmation";
 import { useRef, useState } from "react";
 import { useGame } from "../app/session";
 import { problem, type Entry } from "../app/progress";
@@ -9,7 +11,9 @@ export function Menu({
   onLoad?: () => void;
   onTitle?: () => void;
 }) {
-  const { view, busy, load, save, list, restart, warning } = useGame();
+  const { mountain, view, busy, load, save, list, restart, warning } =
+    useGame();
+  const { ask, confirmation } = useConfirmation();
   const ref = useRef<HTMLDialogElement>(null);
   const [entries, set] = useState<Entry[]>([]);
   const [note, notify] = useState("");
@@ -30,11 +34,11 @@ export function Menu({
     if (
       (!onLoad || slot !== "auto") &&
       revision &&
-      !window.confirm(
+      !(await ask(
         write
           ? "确定覆盖" + label + "？原进度将被替换。"
           : "读取" + label + "？当前进度将被替换，自动档也会更新。",
-      )
+      ))
     )
       return;
     wait(true);
@@ -77,6 +81,7 @@ export function Menu({
       >
         <header>
           <strong>{onLoad ? "读取存档" : "游戏菜单"}</strong>
+          {!onLoad && mountain && <SoundSettings />}
           <button disabled={locked} onClick={() => ref.current?.close()}>
             返回
           </button>
@@ -89,16 +94,15 @@ export function Menu({
         )}
         {entries.map((e) => (
           <section key={e.slot} className="row">
-            {e.summary ? (
-              <i
-                aria-hidden="true"
-                className={
-                  "preview " + (e.summary.sceneName === "灯塔" ? "beacon" : "")
-                }
+            {e.thumbnail ? (
+              <img
+                className="preview"
+                src={e.thumbnail}
+                alt={e.summary?.sceneName}
               />
             ) : (
               <i className="preview empty" aria-hidden="true">
-                ◇
+                {e.summary ? "暂无截图" : "◇"}
               </i>
             )}
             <span>
@@ -147,8 +151,8 @@ export function Menu({
           {!onLoad && (
             <button
               disabled={locked}
-              onClick={() => {
-                if (confirm("开始新游戏并替换自动档？三个手动档将保留。")) {
+              onClick={async () => {
+                if (await ask(restartWarning)) {
                   restart();
                   ref.current?.close();
                 }
@@ -161,9 +165,10 @@ export function Menu({
         <output aria-live="polite">
           {locked
             ? "处理中…"
-            : note || warning || "仅保存在当前浏览器，探索时自动存档。"}
+            : note || warning || "进度保存在本机，探索时自动存档。"}
         </output>
       </dialog>
+      {confirmation}
     </>
   );
 }

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="gold" x2=".35" y2="1">
+      <stop stop-color="#fffde1"/><stop offset=".51" stop-color="#ffdc89"/><stop offset=".77" stop-color="#b57232"/><stop offset="1" stop-color="#ffdb84"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".7" y2="1">
+      <stop stop-color="#eafff8"/><stop offset=".52" stop-color="#6de6d1"/><stop offset="1" stop-color="#136365"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#141c21" stroke-width="1.5" stroke-linejoin="round" fill="url(#gold)">
+    <path d="M16 21l4-4 6 7-3 3z"/>
+    <path d="M2 2L26 13 17 16 12 27Z"/>
+    <path d="M7 23l5-7 4-2 7-5-2 6-4 2-3 5z"/>
+    <path d="M22 25l3-3 4 3-1 4-4-1z"/>
+  </g>
+  <path fill="#064045" d="M5 5l16 8-6 2-3 6z"/>
+  <path fill="url(#jade)" d="M5 5l10 10-3 6z"/>
+  <path fill="#ffffea" d="M3 3l12 11-1 1z"/>
+  <path d="M11 17l5-5 4 4-5 5z" fill="#fff4bd" stroke="#633f22"/>
+  <path fill="#28b69f" stroke="#093f46" d="M13.5 17l2.5-3 2 2-3 3z"/>
+  <path stroke="#854821" d="M19 22l3-2m-1 4 3-2"/>
+  <circle cx="25.5" cy="25.5" r="1.6" fill="#0a756d"/>
+</svg>

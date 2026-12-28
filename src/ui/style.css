@@ -226,7 +226,7 @@ button:focus-visible {
   display: grid;
   gap: 14px;
 }
-:is(#pack, #menu, .market) {
+:is(#pack, #menu) {
   width: min(94vw, 550px);
   max-height: 90dvh;
   border-radius: 17px;
@@ -237,40 +237,40 @@ button:focus-visible {
   overscroll-behavior: contain;
   font-size: 15px;
 }
-:is(#pack, #menu, .market)::backdrop {
+:is(#pack, #menu)::backdrop {
   background: #030d1ba8;
   backdrop-filter: blur(5px);
 }
-:is(#pack, #menu, .market) header,
-:is(#pack, #menu, .market) output {
+:is(#pack, #menu) header,
+:is(#pack, #menu) output {
   position: sticky;
   background: #102338;
   z-index: 1;
   padding: 10px 0;
 }
-:is(#pack, #menu, .market) header {
+:is(#pack, #menu) header {
   top: 0;
   font-size: 14px;
   letter-spacing: 1px;
 }
-:is(#pack, #menu, .market) output {
+:is(#pack, #menu) output {
   bottom: 0;
   display: block;
   border-top: 1px solid #32505a;
   color: #f6cf88;
 }
-:is(#pack, #menu, .market) section {
+:is(#pack, #menu) section {
   margin: 12px 0;
 }
-:is(#pack, #menu, .market) button {
+:is(#pack, #menu) button {
   padding: 0 14px;
   color: #ffe6af;
 }
-:is(#pack, #menu, .market) button:disabled {
+:is(#pack, #menu) button:disabled {
   opacity: 0.5;
 }
-:is(#pack, #menu, .market) button:enabled:hover,
-:is(#pack, #menu, .market) button[aria-pressed="true"] {
+:is(#pack, #menu) button:enabled:hover,
+:is(#pack, #menu) button[aria-pressed="true"] {
   background: #f6cf88;
   color: #102938;
 }
@@ -297,13 +297,13 @@ button:focus-visible {
   border-radius: 8px;
   font-size: 14px;
 }
-:is(#pack, #menu, .market) h2 {
+:is(#pack, #menu) h2 {
   font-size: 15px;
   color: #f6cf88;
   letter-spacing: 2px;
   margin: 18px 0 6px;
 }
-:is(#pack, #menu, .market) .row {
+:is(#pack, #menu) .row {
   margin: 0;
   border-top: 1px solid #244653;
   padding: 7px 0;
@@ -327,46 +327,14 @@ button:focus-visible {
   gap: 5px;
   flex-shrink: 0;
 }
-#menu nav button,
-.market button {
+#menu nav button {
   padding: 0 10px;
   font-size: 14px;
-}
-.market {
-  padding: 10px 14px;
-  font-size: 14px;
-}
-.market section {
-  padding: 7px 0;
-  gap: 4px;
-}
-.market .row {
-  border-top: 1px solid #39606c;
-}
-.market button[aria-pressed="true"] {
-  color: #332618;
-  background: #f6cf88;
-}
-.market button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.market button:only-child {
-  background: #193444;
-  color: #ffe6af;
-  border-color: #39606c;
-}
-.market nav {
-  display: flex;
-  gap: 3px;
 }
 [role="alert"] {
   color: #ffc191;
 }
 @media (max-width: 365px) {
-  .market section {
-    flex-wrap: wrap;
-  }
   #menu .row {
     flex-wrap: wrap;
   }
@@ -785,7 +753,7 @@ body:has(.game) {
   }
 }
 
-dialog:is(#pack, #menu, .market) {
+dialog:is(#pack, #menu) {
   background: linear-gradient(130deg, #183649, #0b1b30 70%);
   border: 1px solid #f3cf8d;
   border-radius: 9px;
@@ -798,8 +766,8 @@ dialog:is(#pack, #menu, .market) {
   padding: 0 clamp(10px, 3vw, 22px);
   max-height: 88svh;
 }
-dialog:is(#pack, #menu, .market) header,
-dialog:is(#pack, #menu, .market) output {
+dialog:is(#pack, #menu) header,
+dialog:is(#pack, #menu) output {
   margin-inline: clamp(-22px, -3vw, -10px);
   padding: 12px clamp(10px, 3vw, 22px);
   background: #0c2033;
@@ -829,7 +797,7 @@ dialog button:enabled {
 dialog button:disabled {
   cursor: not-allowed;
 }
-dialog:is(#pack, #menu, .market)
+dialog:is(#pack, #menu)
   button:is(:enabled:hover, [aria-pressed="true"]),
 .game .combat button:focus {
   background: linear-gradient(#ffeabe, #e7ae5e);
@@ -837,7 +805,7 @@ dialog:is(#pack, #menu, .market)
   border-color: #ffebad;
   box-shadow: inset 0 0 0 2px #ffc975;
 }
-dialog:is(#pack, #menu, .market) .row {
+dialog:is(#pack, #menu) .row {
   padding: 10px 0;
   gap: 11px;
   border-top: 1px solid #3a5363a8;
@@ -846,6 +814,17 @@ dialog .row > :is(div, span) {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.gearGender {
+  display: inline-block;
+  padding: 1px 4px;
+  border: 1px solid #a48658;
+  border-radius: 3px;
+  background: #f6e5c5;
+  color: #553f28;
+  font: 600 11px/1.25 system-ui;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 dialog .row small {
   color: #a2c6d6;
@@ -946,19 +925,17 @@ dialog#pack {
 #menu .preview {
   display: grid;
   place-items: center;
-  width: 80px;
-  height: 56px;
+  width: 112px;
+  height: 64px;
+  object-fit: contain;
   border: 1px solid #aa895b;
   border-radius: 5px;
-  background: url(../render/art/harbor.webp) center / cover;
-}
-#menu .preview.beacon {
-  background-image: url(../render/art/tower.webp);
+  background: #09171b;
 }
 #menu .preview.empty {
   background: #0a1a2b;
   color: #8396a4;
-  font-size: 24px;
+  font-size: 14px;
   border-color: #344a5e;
 }
 #menu p {
@@ -968,16 +945,6 @@ dialog#pack {
 #menu section:last-of-type {
   flex-wrap: wrap;
   gap: 6px;
-}
-.market .tradeOptions {
-  flex-wrap: wrap;
-}
-.market .tradeOptions > span {
-  font-variant-numeric: tabular-nums;
-}
-dialog.market .row button {
-  min-width: 92px;
-  color: #ffda8c;
 }
 @media (max-width: 760px) {
   dialog#pack {
@@ -992,10 +959,10 @@ dialog.market .row button {
   dialog header strong {
     font-size: 16px;
   }
-  dialog:is(#pack, #menu, .market) button {
+  dialog:is(#pack, #menu) button {
     padding: 0 9px;
   }
-  dialog:is(#pack, #menu, .market) .row {
+  dialog:is(#pack, #menu) .row {
     gap: 7px;
   }
   #menu .preview {
@@ -1007,12 +974,6 @@ dialog.market .row button {
   }
   #menu .row small {
     font-size: 11px;
-  }
-  .market .tradeOptions nav {
-    flex: 1;
-  }
-  .market .tradeOptions nav button {
-    flex: 1;
   }
   .profile .portrait {
     height: 56px;
@@ -1027,12 +988,6 @@ dialog.market .row button {
 @media (max-width: 365px) {
   #menu .preview {
     display: none;
-  }
-  .market .tradeOptions nav {
-    flex-basis: 100%;
-  }
-  .market .tradeOptions > span {
-    margin: auto;
   }
   .profile .portrait {
     display: none;

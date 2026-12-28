@@ -35,8 +35,19 @@ export function pathTo(m: MapDef, s: SceneDef, from: Point, to: Point) {
         x = current.x + dx,
         y = current.y + dy,
         key = x + "," + y;
-      if (seen.has(key) || !open(m, { x, y })) continue;
+      if (seen.has(key)) continue;
       const match = (p: Point) => p.x === x && p.y === y;
+      if (
+        !open(m, { x, y }) &&
+        !(
+          match(to) &&
+          (s.objects.some(
+            (o) => match(o) || o.interactionPoints?.some(match),
+          ) ||
+            s.exits.some(match))
+        )
+      )
+        continue;
       if (
         !match(to) &&
         (s.objects.some((o) => o.solid && match(o)) ||

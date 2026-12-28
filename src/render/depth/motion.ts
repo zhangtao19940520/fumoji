@@ -72,10 +72,15 @@ export function follow(aspect: number, x: number, z: number) {
     height,
   };
 }
-export function obscures(player: Point, front: Point, height: number) {
+export function obscures(
+  player: Point,
+  front: Point,
+  height: number,
+  width = height,
+) {
   return (
     front.y > player.y &&
     front.y - player.y < height * 1.13 &&
-    Math.abs(front.x - player.x) < height * 0.6
+    Math.abs(front.x - player.x) < width * 0.6
   );
 }

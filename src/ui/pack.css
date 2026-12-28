@@ -1,0 +1,768 @@
+.game dialog#pack {
+  width: min(92vw, 850px);
+  background:
+    radial-gradient(ellipse at top left, #224b48, transparent 68%), #0b2429;
+  border-color: #c9ab73;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.game dialog#pack[open][aria-label="背包"] {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: min(620px, 88svh);
+}
+.game dialog#pack[aria-label="背包"] > :is(header, output) {
+  flex: none;
+}
+.game dialog#pack :is(header, output) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #102a2c;
+  border-color: #977d50;
+}
+#pack header strong {
+  margin-right: auto;
+}
+#pack .coins {
+  display: flex;
+  align-items: center;
+  color: #ffda94;
+  gap: 6px;
+}
+#pack .coins svg {
+  width: 25px;
+  height: 25px;
+  padding: 2px;
+}
+#pack .characterSheet,
+#pack .bagGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+#pack .characterSheet,
+#pack .bagSheet {
+  padding: 20px 0;
+}
+#pack .characterSheet > div {
+  min-width: 0;
+}
+.game #pack h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+.game #pack h2:first-child {
+  margin-top: 0;
+}
+.game #pack h2:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #b5955f99, transparent);
+}
+#pack h2 small {
+  color: #b7d4ca;
+  font: 13px/1.5 system-ui;
+  letter-spacing: 0;
+}
+#pack em {
+  color: #89e7be;
+  font: 600 13px system-ui;
+}
+#pack .statList div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid #93b5a62b;
+  color: #bbd3cc;
+}
+#pack .statList b {
+  margin-left: auto;
+  color: #fff1cf;
+  font-size: 18px;
+}
+#pack .statList svg.emblem {
+  height: 19px;
+  width: 19px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #dcb879;
+  box-shadow: none;
+}
+.game dialog#pack section.row:is(.gearSlot, .bagGrid .row) {
+  display: flex;
+  align-items: center;
+  border: 1px solid #42625e;
+  border-radius: 6px;
+  padding: 14px 12px;
+  background: linear-gradient(115deg, #214340, #102d31);
+  min-height: 84px;
+}
+.game dialog#pack section.row.gearSlot {
+  border-left: 3px solid #c9a568;
+}
+.game dialog#pack section.row.gearSlot[data-empty="true"] {
+  background: #081b203d;
+  border: 1px dashed #668079;
+  color: #a2bbb6;
+}
+.game #pack .gearSlot small {
+  color: #99e4c2;
+  font-size: 13px;
+}
+#pack .gearSlot b span {
+  font: 12px system-ui;
+  color: #dbbc86;
+  margin-right: 8px;
+}
+#pack .bagGrid {
+  align-content: start;
+  gap: 10px;
+  overflow-y: auto;
+}
+#pack .bagSheet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+#pack nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#pack .bagSheet nav span {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-left: 5px;
+}
+#pack .emptyBag {
+  grid-column: 1 / -1;
+  padding: 70px 0;
+  border: 1px dashed #51716a;
+  text-align: center;
+  color: #b5ccc3;
+}
+.game dialog#pack button {
+  min-height: 36px;
+  height: auto;
+  width: auto;
+  border-radius: 5px;
+  padding: 6px 14px;
+}
+.game dialog#pack button[aria-pressed="true"] {
+  background: #efd29a;
+  color: #332413;
+  border-color: #ffe7b6;
+}
+@media (max-width: 800px) {
+  #pack .bagGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1000px) {
+  .game.mountain .controls .keytips {
+    display: none;
+  }
+  .game.mountain .controls .tools {
+    margin-left: auto;
+  }
+}
+.game dialog#pack[open][aria-label="角色"] {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(94vw, 1060px);
+  height: min(700px, 88svh);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 0, #26443c, transparent 72%), #0b2023;
+  border-color: #b99d69;
+}
+#pack[aria-label="角色"] > :is(header, output, nav) {
+  flex: none;
+}
+#pack[aria-label="角色"] > :is(header, output) {
+  background: #12292a;
+}
+.game #pack nav.roleNav {
+  flex-wrap: nowrap;
+  gap: 20px;
+  border-bottom: 1px solid #a58a555c;
+}
+.game #pack .roleNav button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #b9c9bb;
+  font-size: 15px;
+}
+.game dialog#pack .roleNav button:is(:hover, [aria-pressed="true"]) {
+  background: #d9ae6812;
+  box-shadow: none;
+  color: #ffe5ad;
+  border-bottom-color: #e8c180;
+}
+#pack .roleNav .emblem {
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#pack .roleNav small,
+#pack .skillIndex nav small {
+  font-size: 12px;
+  margin-left: 5px;
+  opacity: 0.85;
+}
+.game #pack button:focus-visible {
+  outline: 2px solid #ffe2a4;
+  outline-offset: -3px;
+}
+#pack .characterSheet {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  align-items: start;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1fr) minmax(0, 1.36fr);
+  gap: clamp(14px, 2vw, 24px);
+  padding: 16px 0;
+}
+#pack .heroScroll {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 374px;
+  border: 1px solid #cbaa70;
+  box-shadow:
+    inset 0 0 0 4px #10232888,
+    inset 0 0 0 5px #ffe8b880;
+  background:
+    linear-gradient(transparent 38%, #10292f88 65%, #071c22 90%),
+    url(../render/art/summit.svg) center/cover;
+}
+#pack .swordsman {
+  position: absolute;
+  width: 138%;
+  aspect-ratio: 1.5;
+  left: -19%;
+  bottom: 24%;
+  background: url(../render/art/qing-battle.png) left top/200% auto no-repeat;
+  filter: drop-shadow(0 10px 8px #061c20aa);
+}
+#pack .sectSeal {
+  position: absolute;
+  writing-mode: vertical-rl;
+  top: 17px;
+  left: 16px;
+  background: #973c2c;
+  color: #fff0d3;
+  letter-spacing: 3px;
+  padding: 7px 4px 4px;
+  border: 1px solid #ffdfab;
+  font: 15px serif;
+}
+#pack .heroName {
+  position: absolute;
+  bottom: 6%;
+  width: 100%;
+  text-align: center;
+  text-shadow: 0 2px 6px black;
+  color: #ffe5ae;
+}
+#pack .heroName b {
+  display: block;
+  font: bold clamp(22px, 2.8vw, 32px) serif;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  margin-bottom: 6px;
+}
+#pack .heroName span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font: 17px Georgia;
+}
+#pack .heroName span:before,
+#pack .heroName span:after {
+  content: "";
+  width: 22%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #edcb8c);
+}
+#pack .heroName span:after {
+  transform: rotate(180deg);
+}
+#pack .roleVitals label {
+  display: block;
+  font-size: 14px;
+  color: #e6e4cf;
+  --tone: #eb8066;
+}
+#pack .roleVitals label:nth-child(2) {
+  --tone: #73c6ec;
+}
+#pack .roleVitals label:nth-child(3) {
+  --tone: #e7bb6e;
+}
+#pack .roleVitals b {
+  float: right;
+  color: #fff1d3;
+}
+#pack .roleVitals progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  margin: 6px 0 12px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#pack progress::-webkit-progress-bar {
+  background: #061d22;
+}
+#pack progress::-webkit-progress-value {
+  background: linear-gradient(#ffffff55, transparent 60%), var(--tone);
+}
+#pack .roleVitals small {
+  display: block;
+  text-align: right;
+  color: #c5ceba;
+}
+#pack .roleStats {
+  border: 1px solid #a78e5652;
+  padding: 15px;
+  border-radius: 6px;
+  background: #112c2ccc;
+}
+.game #pack .roleStats h2:not(:first-child) {
+  margin-top: 14px;
+}
+.game dialog#pack[aria-label="角色"] section.row.gearSlot {
+  min-height: 54px;
+  margin-bottom: 7px;
+  padding: 7px 9px;
+}
+#pack .gearSlot .emblem {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+@media (max-width: 880px) {
+  #pack .characterSheet {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  #pack .heroScroll {
+    min-height: 310px;
+  }
+  #pack .swordsman {
+    max-width: 410px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #pack .characterSheet > div:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 620px) {
+  #pack .characterSheet {
+    grid-template-columns: 1fr;
+  }
+}
+#pack .heroScroll:before {
+  content: "";
+  position: absolute;
+  bottom: 22%;
+  left: 15%;
+  width: 70%;
+  height: 7%;
+  background: radial-gradient(ellipse, #020f14bb, transparent 70%);
+}
+#pack header > * {
+  flex-shrink: 0;
+}
+.game dialog#pack .partySwitch {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 6px;
+}
+#pack .partySwitch div {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  gap: 6px;
+  padding: 3px;
+}
+.game dialog#pack .partySwitch button {
+  white-space: nowrap;
+  padding: 5px 10px;
+  flex: none;
+}
+#pack .partySwitch small {
+  margin-left: 6px;
+  font: 12px Georgia;
+  color: inherit;
+}
+.game dialog#pack .partySwitch > button {
+  font: 24px/1 Georgia;
+  padding: 4px 9px;
+}
+#pack .memberSeal {
+  position: absolute;
+  top: 41%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #102e31e6;
+  color: #ffe4aa;
+  border: 4px double #f0ce8a;
+  box-shadow:
+    0 0 0 6px #132f35a3,
+    0 8px 32px #07181b99;
+  font: 56px serif;
+}
+#pack .partySwitch div:focus-visible {
+  outline: 1px solid #e9c48b;
+  border-radius: 5px;
+}
+#pack .gearGroup .gearSlot {
+  gap: 7px;
+}
+.game dialog#pack .gearSlot button {
+  padding-inline: 9px;
+  flex: none;
+}
+#pack .chooseGear {
+  position: relative;
+}
+#pack .chooseGear[data-upgrade]::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff4940;
+  border: 1px solid #ffbe86;
+  box-shadow:
+    0 0 0 2px #142c30,
+    0 0 8px #ff483f99;
+}
+#pack .packPicker {
+  width: min(440px, 84vw);
+  max-height: 72vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 20px;
+  border: 1px solid #dcb878;
+  border-radius: 10px;
+  color: #fff1d0;
+  background: #102b2e;
+  box-shadow: 0 16px 50px #0009;
+}
+#pack .packPicker::backdrop {
+  background: #020e16ad;
+}
+.game dialog#pack .packPicker header {
+  margin: 0 -20px 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #946e40;
+}
+#pack .wornGear {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #071d21;
+  padding: 12px;
+  border-radius: 6px;
+}
+#pack .wornGear small {
+  display: block;
+  margin-top: 3px;
+  color: #c3d9d6;
+}
+#pack .packPicker p {
+  text-align: center;
+  color: #b8ccc5;
+}
+#pack .quickGear em {
+  margin-left: 10px;
+  font: 13px system-ui;
+  color: #ffda94;
+}
+#pack .quickGear small span + span {
+  margin-left: 12px;
+}
+#pack .packPicker .loss {
+  color: #ffaaa0;
+}
+.game dialog#pack button.quickGear {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid #50736a;
+  color: #fff0d3;
+}
+.game dialog#pack button.quickGear:is(:hover, :focus-visible) {
+  color: #fff0d3;
+  background: #28524e;
+  border-color: #efca83;
+}
+#pack .quickGear small {
+  display: block;
+  color: #99e4c2;
+  font-size: 13px;
+}
+#pack .quickGear b {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #ffda94;
+}
+#pack .bagGrid .gearHint {
+  color: #dbbc86;
+  font-size: 13px;
+}
+
+#pack .skillBook {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(235px, 0.83fr) minmax(0, 1.45fr);
+  gap: 16px;
+  min-height: 0;
+  flex: 1;
+  padding: 16px 0;
+}
+#pack .skillIndex {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+#pack .skillIndex nav {
+  gap: 6px;
+  flex-wrap: nowrap;
+  padding-bottom: 9px;
+}
+.game #pack .skillIndex nav button {
+  flex: 1;
+  color: #c1d3c8;
+  background: #142f30;
+  border-color: #537067;
+  box-shadow: none;
+  padding-inline: 6px;
+}
+.game #pack .skillIndex nav button:is(:hover, [aria-pressed="true"]) {
+  color: #f8dfac;
+  background: #354033;
+  border-color: #bda16c;
+}
+#pack .skillList {
+  margin: 0;
+  padding: 0 4px 0 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #7b8e72 #10292a;
+  overscroll-behavior: contain;
+}
+#pack [data-kind] {
+  --skill-accent: #e5bc80;
+}
+#pack [data-kind="医术"] {
+  --skill-accent: #8ed4b0;
+}
+#pack [data-kind="牵制"] {
+  --skill-accent: #ccafd7;
+}
+#pack [data-kind="增益"] {
+  --skill-accent: #98c5db;
+}
+.game #pack .skillList button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  text-align: left;
+  align-items: center;
+  padding: 8px 10px;
+  color: #fff0d4;
+  background: #122b2d;
+  border-color: #36534e;
+  box-shadow: none;
+}
+.game #pack .skillList button[aria-pressed="true"] {
+  color: #fff0d4;
+  background: linear-gradient(105deg, #3d4935, #203936);
+  border-color: #c4a36a;
+  box-shadow: inset 3px 0 #e1be82;
+}
+.game #pack .skillList button:enabled:hover {
+  color: #fff0d4;
+  border-color: #e4c387;
+}
+#pack .skillBook .emblem {
+  color: var(--skill-accent);
+  background: #091d1f;
+  border: 1px solid #ffffff24;
+}
+#pack .skillList .emblem {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+}
+#pack .skillList small {
+  color: #bcd0c5;
+  font-size: 12px;
+}
+#pack .skillList span small {
+  display: block;
+  margin-top: 2px;
+}
+#pack .skillEmpty {
+  padding: 24px 12px;
+  color: #bbcfc3;
+  text-align: center;
+}
+#pack .skillDetail {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #7b8e72 #10292a;
+  border: 1px solid #a38d595e;
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #2d4235, transparent 65%), #102829;
+}
+#pack .skillDetail:empty {
+  visibility: hidden;
+}
+#pack .skillLeaf {
+  padding: clamp(15px, 2.4vw, 26px);
+}
+#pack .skillTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #a38d595e;
+}
+#pack .skillTitle .emblem {
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  flex: none;
+}
+#pack .skillTitle small {
+  color: var(--skill-accent);
+}
+.game #pack .skillTitle h2 {
+  display: block;
+  margin: 3px 0 0;
+  color: #ffedcb;
+  font: bold clamp(22px, 3vw, 32px)/1.15 serif;
+  letter-spacing: 0.08em;
+}
+#pack .skillTitle h2::after {
+  content: none;
+}
+#pack .skillTitle > span {
+  margin-left: auto;
+  color: #f3d297;
+  font-size: 13px;
+}
+#pack .skillDetail dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+#pack .skillDetail dl > div {
+  padding: 9px 12px;
+  background: #081d20a8;
+  border: 1px solid #92b6a12b;
+  border-radius: 5px;
+}
+#pack .skillDetail dt {
+  color: #adccc0;
+  font-size: 12px;
+}
+#pack .skillDetail dd {
+  color: #ffe7b3;
+  margin: 3px 0 0;
+}
+#pack .skillDetail h3 {
+  font-size: 14px;
+  color: #edd4a2;
+  margin: 0 0 6px;
+}
+#pack .skillDetail p {
+  margin: 0 0 4px;
+  color: #d3e2d9;
+  font-size: 14px;
+  line-height: 1.65;
+}
+#pack .fieldCast {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #a38d595e;
+}
+#pack .castTargets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+#pack .castTargets small {
+  display: block;
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  #pack .skillBook {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(96px, 36%) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .game #pack[aria-label="角色"] > header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .game dialog#pack .partySwitch {
+    order: 1;
+    flex-basis: 100%;
+  }
+}

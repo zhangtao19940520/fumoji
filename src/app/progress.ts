@@ -9,13 +9,14 @@ export type Entry = {
   revision: number;
   summary?: SaveRecord["summary"];
   savedAt?: string;
+  thumbnail?: string;
   error?: string;
 };
 export function problem(e: unknown) {
   if (e instanceof DOMException)
     return e.name === "QuotaExceededError"
       ? "本地空间不足"
-      : "本地存储不可用，请检查浏览器设置";
+      : "无法访问本机存档，请检查存储权限";
   return e instanceof Error ? e.message : "本地存储不可用";
 }
 
@@ -47,6 +48,7 @@ export function progress(pack: ContentPack, storage: StoragePort) {
               revision: r?.revision ?? 0,
               summary: r?.summary,
               savedAt: r?.savedAt,
+              thumbnail: r?.thumbnail,
             });
           } catch (e) {
             result.push({ slot, revision: 0, error: problem(e) });
@@ -62,12 +64,20 @@ export function progress(pack: ContentPack, storage: StoragePort) {
         if (slot === "auto") autoRevision = r?.revision ?? 0;
         return r?.world;
       }),
-    save: (state: GameState, slot: 1 | 2 | 3, revision: number) =>
+    save: (
+      state: GameState,
+      slot: 1 | 2 | 3,
+      revision: number,
+      thumbnail?: string,
+    ) =>
       queue(async () => {
         const old = await read(slot);
         if ((old?.revision ?? 0) !== revision)
           throw Error("存档已变更，请刷新列表后重试");
-        await storage.write(capture(state, slot, revision + 1));
+        await storage.write({
+          ...capture(state, slot, revision + 1),
+          thumbnail,
+        });
       }),
     auto: (state: GameState) =>
       queue(async () => {
@@ -79,7 +89,7 @@ export function progress(pack: ContentPack, storage: StoragePort) {
         if ((old?.revision ?? 0) !== autoRevision)
           throw Error("其他标签页已更新自动档，请重新读取");
         await storage.write(capture(state, "auto", autoRevision + 1));
-        autoRevision++;
+        return ++autoRevision;
       }),
   };
 }

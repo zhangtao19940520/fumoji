@@ -1,6 +1,9 @@
 import type { useSession } from "../app/session";
 import type { Facing, Point } from "../content/types";
+
 import { pathTo } from "./pier";
+
+export const mountainWalkSpeed = 0.8;
 
 export function walk(store: typeof useSession) {
   let nextAt = 0;
@@ -24,15 +27,13 @@ export function walk(store: typeof useSession) {
   function go(target: Point, npc: boolean) {
     const { view, map, scene } = store.getState();
     stop();
-    if (!openCell(target)) return;
+
     route = pathTo(map, scene, view.position, target);
     if (route.length && !npc) destination = target;
     talk = !!npc;
     nextAt = 0;
   }
-  function openCell(p: Point) {
-    return p.x >= 1 && p.x <= 7 && p.y >= 1 && p.y <= 3;
-  }
+
   function tick(now: number) {
     const { view, busy } = store.getState();
     if (
@@ -54,7 +55,7 @@ export function walk(store: typeof useSession) {
         dispatch({ type: "interact" });
       if (!route.length) destination = undefined;
       auto = false;
-      nextAt = now + 185;
+      nextAt = now + (store.getState().mountain ? 95 / mountainWalkSpeed : 185);
       return true;
     }
     return false;

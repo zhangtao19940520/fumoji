@@ -1,3 +1,4 @@
+import { progress } from "../src/app/progress";
 import { expect, it } from "vitest";
 import raw from "../content/demo.json";
 import type { ContentPack } from "../src/content/types";
@@ -127,4 +128,21 @@ it("does not overwrite incompatible automatic saves", async () => {
   await s().list();
   expect(data.get("auto")).toEqual(old);
   expect(s().warning).toContain("版本");
+});
+
+it("keeps slot previews independent and ignores invalid images in otherwise usable saves", async () => {
+  const { port, data } = memory();
+  const files = progress(pack, port);
+  const state = createGame(pack).start();
+  const image = "data:image/jpeg;base64,/9j/2Q==";
+  await files.save(state, 1, 0, image);
+  await files.save(state, 2, 0);
+  const entries = await files.list();
+  expect(entries[1].thumbnail).toBe(image);
+  expect(entries[2].thumbnail).toBeUndefined();
+  data.get(1)!.thumbnail = "https://invalid.example/image";
+  expect((await files.list())[1].thumbnail).toBeUndefined();
+  expect(await files.load(1, 1)).toEqual(state.world);
+  await files.save(state, 1, 1);
+  expect(data.get(1)?.thumbnail).toBeUndefined();
 });

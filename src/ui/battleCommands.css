@@ -1,0 +1,375 @@
+.battleCommands {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+  font:
+    600 clamp(18px, 3.3cqh, 26px) "Kaiti SC",
+    STKaiti,
+    serif;
+  color: #fff9eb;
+}
+.game .battleCommands button:focus-visible {
+  outline: none;
+}
+.battleCommands :is(.commandArc, .inkRows) button:hover {
+  background: transparent;
+}
+.battleCommands button {
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  border-radius: 0;
+  transform: none;
+}
+.battleCommands .emblem {
+  width: 1.2em;
+  height: 1.2em;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+}
+.commandArc {
+  position: absolute;
+  width: 30%;
+  height: 75%;
+  left: 12%;
+  top: 18%;
+  --orb: clamp(48px, min(5.3cqw, 10cqh), 84px);
+  font-size: calc(var(--orb) * 0.39);
+  filter: drop-shadow(0 3px 4px #001315aa);
+}
+.commandArc > svg {
+  width: 100%;
+  height: 100%;
+}
+.commandArc button {
+  position: absolute;
+  translate: calc(-100% + var(--orb) * 1.48) -50%;
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 3px black,
+    0 0 6px black;
+}
+.commandArc button:before {
+  content: "";
+  position: absolute;
+  inset: 21% 20% 21% -25%;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #060e12de 40%,
+    #060e12 78%,
+    transparent
+  );
+  clip-path: polygon(
+    0 18%,
+    34% 0,
+    100% 9%,
+    100% 86%,
+    52% 100%,
+    4% 92%,
+    14% 78%
+  );
+}
+.commandArc i,
+.commandArc span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #050b0f;
+  border: 1px solid #fff4d4;
+  box-shadow: 0 0 0 3px #080d0fcc;
+}
+.commandArc i {
+  width: 1.35em;
+  height: 1.35em;
+  font:
+    italic 600 0.78em Georgia,
+    serif;
+}
+.commandArc span {
+  width: var(--orb);
+  height: var(--orb);
+  margin-left: 0.35em;
+  border: 2px solid #111b1c;
+  outline: 1px dashed #f8f2df88;
+  outline-offset: -5px;
+  transition: scale 0.14s;
+}
+.commandArc .emblem {
+  width: 1.48em;
+  height: 1.48em;
+}
+.game .commandArc button:disabled {
+  color: #b5b3a9;
+  opacity: 0.78;
+}
+.commandArc button:disabled i {
+  font: inherit;
+  font-size: 0.8em;
+  color: #ffd8b5;
+  background: #62372b;
+  border-color: #bc8765;
+}
+.commandArc button:disabled span {
+  filter: grayscale(1) brightness(0.72);
+}
+.commandArc button:focus {
+  color: #ffdf9d;
+}
+.commandArc button:focus span {
+  scale: 1.1;
+  border-color: #fff1c7;
+  box-shadow:
+    0 0 0 2px #241910,
+    0 0 0 4px #ffdc98,
+    0 0 18px #ffcd72;
+  background: radial-gradient(#664321, #130f0d 75%);
+}
+.commandArc button:focus i {
+  background: #ffdf9d;
+  color: #271507;
+  text-shadow: none;
+}
+.inkList {
+  position: absolute;
+  left: 28%;
+  top: 18%;
+  width: clamp(237px, 22%, 410px);
+  height: 77%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  font-size: clamp(17px, 2.95cqh, 25px);
+  filter: drop-shadow(0 2px 3px #000b);
+}
+.inkList h2,
+.inkList p,
+.inkList .inkBack {
+  align-self: center;
+  margin: 0;
+  font-size: 1em;
+  background: #061113ee;
+  padding: 0.28em 1.4em;
+  border-inline: 2px solid #eac483;
+  color: #ffe0ab;
+  min-height: 0;
+}
+.inkList kbd {
+  font: 13px Georgia;
+  margin-left: 0.4em;
+}
+.inkList .inkBack:is(:focus, :hover) {
+  color: #181109;
+  background: #ffe0ab;
+}
+.inkRows {
+  pointer-events: auto;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dfc694 #10212580;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 3px 6px;
+}
+.inkRows button {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 0.4em;
+  align-items: center;
+  text-align: left;
+  padding: 0.38em 0.9em 0.38em 1.2em;
+  min-height: clamp(42px, 7cqh, 64px);
+}
+.inkRows button:before,
+.inkRows button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(
+    0 14%,
+    9% 5%,
+    5% 1%,
+    86% 3%,
+    98% 0,
+    96% 9%,
+    100% 17%,
+    98% 48%,
+    100% 83%,
+    95% 86%,
+    98% 96%,
+    70% 99%,
+    4% 97%,
+    1% 100%,
+    2% 81%,
+    0 74%,
+    1% 34%
+  );
+  background: #071013f5;
+}
+.inkRows button:before {
+  background: #c1b48e;
+  inset: -1px;
+}
+.inkRows button span {
+  font: 500 0.75em system-ui;
+  color: #ffde9d;
+}
+.inkRows button small {
+  display: none;
+  grid-column: 1/-1;
+  font: 14px/1.5 system-ui;
+  color: #f2e8d8;
+  border-top: 1px solid #fff6;
+  margin-top: 4px;
+  padding-top: 3px;
+}
+.inkRows button:focus:before {
+  inset: -3px;
+  background: #fff9df;
+}
+.inkRows button:focus {
+  color: #ffdf9f;
+}
+.inkRows button:focus small,
+.inkRows button:disabled:hover small {
+  display: block;
+}
+.inkRows button:disabled {
+  color: #a9aaa3;
+}
+.inkRows button:disabled span {
+  color: inherit;
+}
+.game.mountain:has(.battleReport) {
+  grid-template-rows: 86px minmax(0, 1fr) 88px;
+}
+.battleReport {
+  display: grid;
+  grid-column: 1/-1;
+  grid-row: 3;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 0 4%;
+  gap: 24px;
+  background: linear-gradient(95deg, #132f31, #07191f);
+  border-top: 1px solid #977c52;
+  font: 15px/1.5 system-ui;
+  color: #aac4bf;
+}
+.battleReport b {
+  font:
+    600 21px "Kaiti SC",
+    serif;
+  color: #ffdca1;
+  border-right: 1px solid #ab9167;
+  padding-right: 22px;
+}
+.battleReport div:last-child {
+  color: #fff0ce;
+}
+.battleReport > div:last-child {
+  text-align: right;
+}
+.battleReport small {
+  display: block;
+  color: #a0bbb9;
+  margin-top: 3px;
+}
+.statusTags {
+  position: absolute;
+  bottom: 99%;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  z-index: 2;
+}
+.statusTags abbr {
+  position: relative;
+  pointer-events: auto;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1px solid;
+  border-radius: 5px;
+  font: 600 14px/1.25 system-ui;
+  box-shadow: 0 2px 5px #0009;
+}
+.statusTags .red {
+  color: #ffd5cb;
+  background: #932d23;
+}
+.statusTags .brown {
+  color: #ffe0bc;
+  background: #713e23;
+}
+.statusTags .gold {
+  color: #ffdf88;
+  background: #604409;
+}
+.statusTags .blue {
+  color: #bceaff;
+  background: #144d7c;
+}
+.statusTags .green {
+  color: #adffd4;
+  background: #15543d;
+}
+.statusTags em {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: 245px;
+  white-space: normal;
+  padding: 7px 12px;
+  font: 14px/1.5 system-ui;
+  color: #fff6df;
+  background: #09171afa;
+  border: 1px solid #cfaf78;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.battleFeed {
+  max-height: 4.5em;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bd9d66 #112b30;
+}
+@media (max-width: 1150px), (max-height: 735px) {
+  .statusTags abbr {
+    padding: 2px 5px;
+    font-size: 13px;
+  }
+  .inkRows button {
+    padding-inline: 0.8em;
+  }
+  .inkList {
+    left: 27%;
+  }
+}
+
+.battleCommands[data-team] .commandArc {
+  left: 30%;
+  width: 17%;
+}
+.battleCommands[data-team] .inkList {
+  left: 38.5%;
+  font-size: clamp(17px, min(1.85cqw, 2.95cqh), 25px);
+  width: 22%;
+}

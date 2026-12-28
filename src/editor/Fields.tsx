@@ -171,6 +171,26 @@ export function Fields({
           {toggle("设置标记（取消则清除）", n.value, (value) => put({ value }))}
         </>
       );
+    case "join":
+      return selectField(
+        "队员",
+        n.actorId,
+        p.actors.map((a) => a.actorId),
+        (actorId) => put({ actorId }),
+      );
+    case "rest":
+      return (
+        <>
+          {toggle("全队恢复（默认仅队首）", !!n.party, (party) =>
+            put({ party }),
+          )}
+          {toggle("同时回满真气", !!n.restoreMp, (restoreMp) =>
+            put({ restoreMp }),
+          )}
+        </>
+      );
+    case "money":
+      return number("铜钱增减", n.delta, (delta) => put({ delta }));
     case "add":
       return (
         <>

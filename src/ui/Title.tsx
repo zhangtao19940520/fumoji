@@ -1,3 +1,6 @@
+import { SoundSettings } from "./SoundSettings";
+import { useMusic } from "../render/audio/music";
+import { restartWarning, useConfirmation } from "./Confirmation";
 import { useEffect, useState } from "react";
 import { useGame } from "../app/session";
 import { problem, type Entry } from "../app/progress";
@@ -5,10 +8,12 @@ import { Menu } from "./Menu";
 import { Game } from "./Game";
 
 export function Title() {
+  const { ask, confirmation } = useConfirmation();
   const [playing, play] = useState(false);
   const [auto, setAuto] = useState<Entry>();
   const [error, setError] = useState("");
-  const { list, load, restart, busy, warning } = useGame();
+  const { mountain, list, load, restart, busy, warning } = useGame();
+  useMusic(mountain && !playing ? "title" : undefined);
   useEffect(() => {
     if (playing) return;
     let active = true;
@@ -29,12 +34,8 @@ export function Title() {
         }}
       />
     );
-  function start() {
-    if (
-      auto?.revision &&
-      !confirm("开始新游戏会替换自动档，三个手动档将保留。确定开始？")
-    )
-      return;
+  async function start() {
+    if (auto?.revision && !(await ask(restartWarning))) return;
     restart();
     play(true);
   }
@@ -49,7 +50,8 @@ export function Title() {
     }
   }
   return (
-    <main className="titleScreen">
+    <main className={mountain ? "titleScreen mountain" : "titleScreen"}>
+      {confirmation}
       <div className="cover" aria-hidden="true">
         {Array.from({ length: 14 }, (_, i) => (
           <i
@@ -64,8 +66,8 @@ export function Title() {
       </div>
       <section className="titlePanel">
         <div className="wordmark">
-          <h1>潮港纪事</h1>
-          <p>雾夜航灯</p>
+          <h1>{mountain ? "伏魔记" : "潮港纪事"}</h1>
+          <p>{mountain ? "三清山初试 · 忘忧村" : "雾夜航灯"}</p>
         </div>
         <nav aria-label="开始菜单">
           {auto?.summary && (
@@ -81,6 +83,7 @@ export function Title() {
             {auto?.revision ? "新游戏" : "开始游戏"}
           </button>
           <Menu onLoad={() => play(true)} />
+          {mountain && <SoundSettings />}
           {(error || warning || auto?.error) && (
             <output>{error || warning || auto?.error}</output>
           )}

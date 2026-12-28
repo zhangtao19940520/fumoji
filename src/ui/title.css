@@ -185,3 +185,19 @@
     width: min(228px, 95%);
   }
 }
+.mountain .cover {
+  background-image: url(../render/art/peak.webp);
+  background-position: center;
+}
+.mountain .titlePanel {
+  width: 42%;
+}
+.mountain .titlePanel > nav > button:not(:first-child) {
+  background: #0c292ee6;
+  box-shadow: inset 0 0 0 3px #142f2e;
+}
+
+.mountain .wordmark p {
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+}

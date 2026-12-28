@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import type { Facing } from "../content/types";
 import type { useSession } from "../app/session";
 
+import { mountainWalkSpeed } from "../render/walk";
+
 // Control the repeat rate ourselves, independent of OS keyboard settings.
 // Release capture, a modal, a scene change or a blocked step ends the hold.
 export function usePierControls(store: typeof useSession, enabled: boolean) {
@@ -14,12 +16,11 @@ export function usePierControls(store: typeof useSession, enabled: boolean) {
   const press = useCallback(
     (id: string, direction: Facing) => {
       release();
-      function step(delay: number) {
+      function step() {
         const { busy, view, scene, dispatch } = store.getState();
         if (
           busy ||
           view.panel.mode !== "explore" ||
-          scene.sceneId !== "demo.harbor" ||
           document.querySelector("dialog[open]")
         )
           return release();
@@ -28,13 +29,14 @@ export function usePierControls(store: typeof useSession, enabled: boolean) {
         const after = store.getState().view;
         if (
           after.panel.mode !== "explore" ||
-          store.getState().scene !== scene ||
+          store.getState().scene.sceneId !== scene.sceneId ||
           (after.position.x === before.x && after.position.y === before.y)
         )
           return release();
-        held.current = { id, timer: window.setTimeout(() => step(185), delay) };
+        const delay = store.getState().mountain ? 105 / mountainWalkSpeed : 185;
+        held.current = { id, timer: window.setTimeout(step, delay) };
       }
-      step(300);
+      step();
     },
     [store, release],
   );
@@ -43,7 +45,11 @@ export function usePierControls(store: typeof useSession, enabled: boolean) {
     const stop = () => release();
     const up = (e: KeyboardEvent) => release(e.key);
     const cancel = store.subscribe((a, b) => {
-      if (a.busy || a.scene !== b.scene || a.view.panel.mode !== "explore")
+      if (
+        a.busy ||
+        a.scene.sceneId !== b.scene.sceneId ||
+        a.view.panel.mode !== "explore"
+      )
         release();
     });
     window.addEventListener("keyup", up);

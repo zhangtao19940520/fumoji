@@ -1,7 +1,7 @@
 {
-  "name": "fumoji-h5",
+  "name": "fumoji-pc",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.6.10",
   "type": "module",
   "packageManager": "pnpm@10.12.1",
   "engines": {
@@ -12,28 +12,39 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.engine.json && tsc --noEmit",
     "test": "vitest run",
-    "check:content": "node --import tsx tools/check.ts",
+    "check:content": "node tools/growth.mjs --check && node tools/maps.mjs --check && node --import tsx tools/check.ts",
     "build": "pnpm typecheck && pnpm check:content && vite build",
-    "check": "pnpm test && pnpm build"
+    "check": "pnpm test && pnpm build",
+    "pc": "pnpm build && electron .",
+    "package:win": "pnpm build && node tools/desktop.mjs --win",
+    "package:pc": "pnpm build && node tools/desktop.mjs"
   },
   "dependencies": {
+    "pixi.js": "^8.10.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "pixi.js": "^8.10.0",
     "three": "0.188.0",
     "zustand": "^5.0.5"
   },
   "devDependencies": {
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/node": "^22",
     "@vitejs/plugin-react": "^5",
+    "ajv": "^8",
+    "electron": "33.4.11",
+    "prettier": "^3",
+    "ts-json-schema-generator": "2.4.0",
+    "tsx": "^4",
     "typescript": "~5.9.2",
     "vite": "^7",
-    "vitest": "^4",
-    "tsx": "^4",
-    "ajv": "^8",
-    "ts-json-schema-generator": "2.4.0",
-    "prettier": "^3"
+    "vitest": "^4"
+  },
+  "main": "desktop.cjs",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
   }
 }

@@ -1,3 +1,5 @@
+import type { gearChoices, ItemCategory } from "./party";
+import type { describeSkill } from "./magic";
 import type { offers } from "./shop";
 import type {
   Id,
@@ -6,7 +8,13 @@ import type {
   ActorState,
   Slot,
   Stats,
+  WearerGender,
 } from "../content/types";
+export type BattleTag = {
+  label: string;
+  tone: "gold" | "blue" | "green" | "red" | "brown";
+  description: string;
+};
 export type Unit = {
   unitId: string;
   name: string;
@@ -16,9 +24,15 @@ export type Unit = {
   source: { actorId: Id } | { enemyId: Id };
   hp: number;
   mp: number;
-  effects: { effectId: Id; turnsLeft: number }[];
+  level?: number;
+  loot?: string;
+  immune?: string[];
+  effects: { percent?: number; effectId: Id; turnsLeft: number }[];
 };
 export type BattleState = {
+  queued?: Record<string, { id: string; targets: string[] }>;
+  plans?: Record<string, { id: string; target: string }>;
+  encounter?: boolean;
   battleId: Id;
   round: number;
   turnId: string;
@@ -57,14 +71,22 @@ export type GameView = {
     count: number;
     description: string;
     kind: "gear" | "quest" | "consumable";
+    category: ItemCategory;
     allowed: string[];
+    slot?: Slot;
+    wearerGender?: WearerGender;
+    wearers?: string[];
   }[];
   party: (Stats & {
     actorId: string;
     level: number;
     xp: number;
     nextXp?: number;
+    remedies?: { id: string; name: string; cost: number; amount: number }[];
     skills: string[];
+    skillBook: (ReturnType<typeof describeSkill> & { unlockLevel?: number })[];
+    baseStats: Stats;
+    gearChoices: ReturnType<typeof gearChoices>;
     equipment: {
       itemId?: string;
       slot: Slot;
@@ -82,6 +104,8 @@ export type GameView = {
     | {
         mode: "dialogue";
         promptId: string;
+        eventId: string;
+        nodeId: string;
         speaker?: string;
         text: string;
         options: { id: string; label: string }[];
@@ -94,14 +118,18 @@ export type GameView = {
       }
     | {
         mode: "battle";
+        battleId: Id;
         turnId: string;
+        encounter?: boolean;
         round: number;
         log: string[];
         activeUnitId: string;
+        sealed: boolean;
         units: {
           unitId: string;
           name: string;
           enemy: boolean;
+          tags?: BattleTag[];
           hp: number;
           mp: number;
           maxHp: number;
@@ -111,6 +139,9 @@ export type GameView = {
           id: string;
           label: string;
           disabled: boolean;
+          pick?: boolean;
+          consumesWeapon?: boolean;
+          hint?: string;
           targetIds: string[];
         }[];
       };

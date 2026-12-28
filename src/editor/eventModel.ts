@@ -5,6 +5,9 @@ export const labels: Record<Op, string> = {
   choose: "选项",
   branch: "条件",
   flag: "设置标记",
+  join: "队员入队",
+  rest: "恢复生命",
+  money: "金钱增减",
   add: "变量增减",
   item: "物品增减",
   shop: "商店",
@@ -88,6 +91,12 @@ function makeNode(p: ContentPack, op: Op, next: string): EventNode {
       };
     case "flag":
       return { op, key: p.flags[0] ?? "", value: true, next };
+    case "join":
+      return { op, actorId: p.actors[0]?.actorId ?? "", next };
+    case "rest":
+      return { op, next };
+    case "money":
+      return { op, delta: 1, next };
     case "add":
       return { op, key: Object.keys(p.variables)[0] ?? "", delta: 1, next };
     case "item":

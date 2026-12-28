@@ -1,6 +1,6 @@
 import type { Catalog } from "../content/validate";
 import type { World } from "./state";
-import { describe } from "./party";
+import { describe, gearInfo, itemCategory } from "./party";
 
 export type Trade = {
   type: "trade";
@@ -22,6 +22,8 @@ export function offers(c: Catalog, w: World, shopId: string) {
       ...o,
       name: item.name,
       description: describe(item),
+      category: itemCategory(item),
+      ...gearInfo(c, item),
       held,
       buyLimit:
         o.buy === undefined

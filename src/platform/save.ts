@@ -5,6 +5,7 @@ export type SaveRecord = Versions & {
   slot: 1 | 2 | 3 | "auto";
   revision: number;
   savedAt: string;
+  thumbnail?: string;
   summary: { sceneName: string; leaderName: string; level: number };
   world: World;
 };
@@ -12,6 +13,7 @@ export type SaveRecord = Versions & {
 export type SaveSlot = SaveRecord["slot"];
 export const saveSlots = ["auto", 1, 2, 3] as const;
 export interface StoragePort {
+  attachAutoThumbnail?(revision: number, image: string): Promise<void>;
   read(slot: SaveSlot): Promise<unknown>;
   write(record: SaveRecord): Promise<void>;
 }
@@ -39,12 +41,16 @@ export function indexedSaves(name = "fumoji-h5"): StoragePort {
       };
     });
   }
-  async function transact(slot: SaveSlot, record?: SaveRecord) {
+  async function transact(
+    slot: SaveSlot,
+    record?: SaveRecord,
+    image?: { revision: number; url: string },
+  ) {
     const connection = await connect();
     return new Promise<unknown>((resolve, reject) => {
       const tx = connection.transaction(
         "slots",
-        record ? "readwrite" : "readonly",
+        record || image ? "readwrite" : "readonly",
       );
       const store = tx.objectStore("slots");
       const req = store.get(slot);
@@ -53,6 +59,12 @@ export function indexedSaves(name = "fumoji-h5"): StoragePort {
       tx.onabort = () =>
         reject(conflict ? Error("存档已变更，请刷新列表后重试") : tx.error);
       req.onsuccess = () => {
+        // Never let a delayed frame overwrite newer progress or advance the slot revision.
+        if (image) {
+          if (req.result?.revision === image.revision && !req.result.thumbnail)
+            store.put({ ...req.result, thumbnail: image.url });
+          return;
+        }
         if (!record) return;
         const current = req.result;
         if (
@@ -68,6 +80,9 @@ export function indexedSaves(name = "fumoji-h5"): StoragePort {
     });
   }
   return {
+    async attachAutoThumbnail(revision, url) {
+      await transact("auto", undefined, { revision, url });
+    },
     read: (slot) => transact(slot),
     async write(record) {
       await transact(record.slot, record);

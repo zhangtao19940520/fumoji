@@ -15,6 +15,15 @@ function caption(n: EventNode) {
           : n.test.itemId;
     case "flag":
       return n.key + (n.value ? " ✓" : " ×");
+    case "join":
+      return n.actorId + " 入队";
+    case "rest":
+      return (
+        (n.party ? "全队" : "队首") +
+        (n.restoreMp ? "回满生命和真气" : "回满生命")
+      );
+    case "money":
+      return "铜钱 " + n.delta;
     case "add":
     case "item":
       return (
